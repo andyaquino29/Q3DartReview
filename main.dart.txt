@@ -1,0 +1,55 @@
+void main() {
+  //Variable of temperature
+  double celcius = 25.0;
+  double fahrenheit = 100.0;
+
+  print('===TEMPERATURE CONVERTER===');
+
+  // Convert of Celcius to Fahrenheit
+  double convertedToF = celciusToFahrenheit(celcius);
+  print('${celcius}C = ${convertedToF.toStringAsFixed(1)}F');
+
+  //CONVERT FAHRENHEIT TO CELCIUS
+  double convertedToC = fahrenheitToCelcius(fahrenheit);
+  print('${fahrenheit}F = ${convertedToC.toStringAsFixed(1)}C');
+
+  // Describe weather conditions based on temperatures
+  print('===WEATHER CONDITIONS===');
+  print('For initial Celsius temperature:');
+  describeWeather(celcius);
+  print('For converted Fahrenheit to Celsius temperature:');
+  describeWeather(convertedToC);
+}
+
+//FUNCTION TO CONVERT CELCIUS TO FAHRENHEIT
+double celciusToFahrenheit(double celcius) {
+  return (celcius * 9 / 5) + 32;
+}
+
+// function to convert fahrenheit to celcius
+double fahrenheitToCelcius(double fahrenheit) {
+  return (fahrenheit - 32) * 5 / 9;
+}
+
+//describe weather conditions
+void describeWeather(double celcius) {
+  String description;
+  String activity;
+
+
+
+  if (celcius >= 30) {
+    description = "Extremely hot";
+    activity = "Avoid outdoor activities during peak hours!";
+  } else if (celcius >= 20) {
+    description = "Warm and pleasant";
+    activity = "Great weather for outdoor activity.";
+ 
+  } else {
+    // For temperatures below 10 Celsius
+    description = "Warm and pleasant";
+    activity = "Great weather for outdoor activity.";
+  }
+
+  print('${celcius.toStringAsFixed(1)}C: $description - $activity');
+}
